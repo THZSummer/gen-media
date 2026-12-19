@@ -67,6 +67,8 @@ run_check() { # $1=描述 $2=解释器 $3=脚本路径 ...
 }
 run_check "image-tools 离线自检"          python3 .agents/skills/image-tools/scripts/test_skill.py
 run_check "text-to-image-comfyui mock"    python3 .agents/skills/text-to-image-comfyui/scripts/test_skill.py
+run_check "nano-banana-3 t2i mock"        python3 .agents/skills/nano-banana-3-text-to-image/scripts/test_skill.py
+run_check "nano-banana-3 edit mock"       python3 .agents/skills/nano-banana-3-image-edit/scripts/test_skill.py
 run_check "seedream-text-to-image mock"   python3 .agents/skills/seedream-text-to-image/scripts/test_skill.py
 run_check "seedream-image-edit mock"      python3 .agents/skills/seedream-image-edit/scripts/test_skill.py
 run_check "image-edit-comfyui mock"       python3 .agents/skills/image-edit-comfyui/scripts/test_skill.py
@@ -82,6 +84,8 @@ run_check "comfyui_edit --check（真机）"   python3 .agents/skills/image-edit
 run_check "comfyui_music --check（真机）"  python3 .agents/skills/comfyui-music-minimax3/scripts/comfyui_music.py --check
 # seedream 的 --check 只看"节点在位 + schema 对账 + 有没有凭据"，不花钱；
 # 付费矩阵 verify_params.py / verify_edits.py 故意不放进这里（每步一张图，要人工决定）
+run_check "nb3_gen --check（真机，只读）"  python3 .agents/skills/nano-banana-3-text-to-image/scripts/nb3_gen.py --check
+run_check "nb3_edit --check（真机，只读）" python3 .agents/skills/nano-banana-3-image-edit/scripts/nb3_edit.py --check
 run_check "seedream_gen --check（真机）"   python3 .agents/skills/seedream-text-to-image/scripts/seedream_gen.py --check
 run_check "seedream_edit --check（真机）"  python3 .agents/skills/seedream-image-edit/scripts/seedream_edit.py --check
 
