@@ -69,6 +69,8 @@ cp -r _template <your-project>
 | [giant-kingdom/](giant-kingdom/README.en.md) | Video | Into the giant kingdom: body-scale contrast spectacle | Planning |
 | [ai-cant-replace-humans/](ai-cant-replace-humans/README.en.md) | Video | **AI cannot replace humans** (Who says AI can never replace humans): a vertical **15 s series** for Douyin-style platforms, using absurd plots "only a human could invent" to satirise whether AI can replace humans. **Three cloud stages** (images/edits with `seedream-*` → reference-to-video with `seedance-reference-to-video`), with local Z-Image/FastH3 as free fallbacks; two funnels — **topics 100 → 1, then prompts 10 → 1** (both decided on text, so paid endpoints only pay for 3 keyframes + 1–2 renders); includes the **AI-generated content labelling** requirement. **No sub-topics started** | Planning (spec only) |
 
+| [botanical-metamorphosis/](botanical-metamorphosis/README.en.md) | Image | **Botanical Metamorphosis**: plants grow from skin as body tissue (not clothing), hair turned into plants, animal-inspired poses, multi-angle and multi-ethnic fashion poster experiment. **13 batches × 10 = 130** (1024×1536 / 1536×2304); outputs stay in `work/` and are not committed | Candidates generated (pending selection) |
+
 > New projects append a row here.
 
 ---
@@ -94,6 +96,7 @@ projects/<image project>/out/storyboard/  ──►  projects/<video project>/ (
 | 2026-10-02 | v1.0 | image-gen side: project system and template created, character-lookbook included | 小七 |
 | 2026-08-01 | v1.4 | video-gen side: project system and template, 5 video projects accumulated | 小七 |
 | 2026-10-05 | v1.5 | image-gen side: bone-china-doll added; shanhai-jing added later | 小七 |
+| 2026-12-27 | v2.4 | New project [botanical-metamorphosis](botanical-metamorphosis/README.en.md): plant–human fusion + plant hair + animal poses + multi-angle, **13 batches × 10 = 130** candidates, outputs not committed | 小七 |
 | **2026-10-05** | **v2.0** | **Flattening merge**: `image-gen/projects/README.md` and `video-gen/projects/README.md` merged into this file; directory moved to `projects/` at the repo root; templates merged into `_template/`; project list became one unified image/video table (9 projects) | 小七 |
 | 2026-10-11 | v2.1 | New project [ai-cant-replace-humans](ai-cant-replace-humans/README.en.md) (the 10th project): a vertical 15 s series for Douyin-style platforms, reference-to-video plus a prompt selection funnel; **spec only, no sub-topics started** | 小七 |
 | 2026-10-11 | v2.2 | As requested, the funnel in [ai-cant-replace-humans](ai-cant-replace-humans/README.en.md) was **split into two layers**: **topics 100 → 1, then prompts 10 → 1** (the topic layer scores "only a human could have invented this", the prompt layer scores "can it be shot"); the project index row was updated to match | 小七 |

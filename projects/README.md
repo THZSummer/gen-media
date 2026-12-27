@@ -69,6 +69,8 @@ cp -r _template <your-project>
 | [giant-kingdom/](giant-kingdom/README.md) | 视频 | 穿越到巨人女儿国：体型反差视觉奇观（巨手遮天/掌心如地/一肩一世界） | 规划中 |
 | [ai-cant-replace-humans/](ai-cant-replace-humans/README.md) | 视频 | **AI 无法取代人类**（谁说 AI 永远也无法取代人类）：抖音类平台竖版 **15 s 合集**，用「只有人能想出来」的抽象剧情反讽「AI 能否取代人类」。**云端三段**（出图/改图 `seedream-*` → 参考生视频 `seedance-reference-to-video`），本机 Z-Image/FastH3 为免费备选；两层海选：**话题 100 选 1 → 提示词 10 选 1**（都在文本层做完，付费接口只花在 3 张关键帧 + 1–2 次出片）；含 **AI 生成内容标识合规**要求。**子主题未开启** | 规划中（仅规范） |
 
+| [botanical-metamorphosis/](botanical-metamorphosis/README.md) | 图片 | **植物化身**：植物从皮肤长成身体组织（看不出是衣服）、头发植物化、模仿动物体态、多机位多族裔的时装海报实验。**13 批 × 10 = 130 张**（1024×1536 / 1536×2304），产物全部在 `work/` 不入库 | 候选已生成（待筛选） |
+
 > 新项目在此追加一行。
 
 ---
@@ -94,6 +96,7 @@ projects/<图片项目>/out/storyboard/  ──►  projects/<视频项目>/（I
 | 2026-10-02 | v1.0 | image-gen 侧：新建项目制与模板，收录 character-lookbook 示例项目 | 小七 |
 | 2026-08-01 | v1.4 | video-gen 侧：项目制与模板，累计 5 个视频项目 | 小七 |
 | 2026-10-05 | v1.5 | image-gen 侧：新增项目 bone-china-doll；随后新增 shanhai-jing | 小七 |
+| 2026-12-27 | v2.4 | 新增项目 [botanical-metamorphosis](botanical-metamorphosis/README.md)：植物与人体融合 + 植物发型 + 动物体态 + 多机位，**13 批 × 10 = 130 张**候选，生成产物不入库 | 小七 |
 | **2026-10-05** | **v2.0** | **扁平化合并**：`image-gen/projects/README.md` 与 `video-gen/projects/README.md` 合并为本文件；目录迁至仓库根 `projects/`；模板合并为 `_template/`；项目列表改为图像/视频统一表（9 个项目） | 小七 |
 | 2026-10-11 | v2.1 | 新增项目 [ai-cant-replace-humans](ai-cant-replace-humans/README.md)（第 10 个项目）：抖音类平台竖版 15 s 合集，参考生视频 + 提示词海选；**只立规范，子主题未开启** | 小七 |
 | 2026-10-11 | v2.2 | 按用户要求把 [ai-cant-replace-humans](ai-cant-replace-humans/README.md) 的海选**拆成两层**：**话题 100 选 1 → 提示词 10 选 1**（话题层评"只有人能想出来"，提示词层评"能不能拍出来"），项目索引行同步改写 | 小七 |
