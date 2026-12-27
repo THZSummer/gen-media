@@ -70,7 +70,7 @@ Turn generation from "a one-off lucky-dip call" into **reusable planning organis
 
 ## 2. Capability map
 
-Ark generation capabilities fall into three classes by **output media type**: **image, video, speech**; plus cross-cutting control parameters.
+Grouped by **output media type** into three classes: **image, video, speech**; plus cross-cutting control parameters. (This directory holds method manuals only; script-backed skills live under [`.agents/skills/`](../.agents/skills/README.md), e.g. Nano Banana 3, Seedream, FastH3.)
 
 ### Image class (output: still images)
 
@@ -126,33 +126,6 @@ methods/
 └── 🎙️ Speech class
     └── text-to-speech/      text-to-speech: post-production dubbing / narration (seed-tts-2.0)
 ```
-
-### Method table by media type
-
-#### 🖼️ Image class
-
-| Method | One-line positioning | When to use |
-|------|-----------|--------|
-| [text-to-image](text-to-image/README.en.md) | Generates still images from prompt alone | Storyboard frames, I2V first frames, cover posters, concept validation |
-
-#### 🎬 Video class
-
-| Method | One-line positioning | When to use |
-|------|-----------|--------|
-| [text-to-video](text-to-video/README.en.md) | Generates from scratch with prompt alone | You have a clear text description but no existing material |
-| [image-to-video](image-to-video/README.en.md) | Drives generation with an image as first/last frame | You already have a still, poster, or keyframe |
-| [reference-video](reference-video/README.en.md) | Borrows the motion trajectory of a reference video | You want to replicate a camera move/action, or swap the subject |
-| [audio-driven](audio-driven/README.en.md) | Makes the picture follow the audio's rhythm | Beat-cut videos, MVs, ad montages |
-| [cinematography](cinematography/README.en.md) | Shot control and storyboard design | You need professional camera language, multiple shots |
-| [quality-and-cost](quality-and-cost/README.en.md) | Trades off quality/speed/cost | Batch generation, tight budget, sample drafts |
-| [long-video-chain](long-video-chain/README.en.md) | Chains several short clips into a long film | One clip is not long enough, or you need continuous narrative |
-| [content-safety](content-safety/README.en.md) | Handles moderation blocks and compliance | You hit sensitive content or need stable output |
-
-#### 🎙️ Speech class
-
-| Method | One-line positioning | When to use |
-|------|-----------|--------|
-| [text-to-speech](text-to-speech/README.en.md) | Text to speech (post-production dubbing) | Narration, talking-head voice-over, multilingual dubbing |
 
 ### Combination examples
 
@@ -286,3 +259,4 @@ See `projects/survival-island/scripts/tts_narration.py` for a call example (stre
 | 2026-08-01 | v2.0 | Added the complete usage of seedance-2.0 multimodal reference input: the reference_image/reference_audio role prefix rules, the @ reference format, measured pitfalls (--generate-audio ineffective, first frames cannot be mixed with reference media, audio needs the reference_audio prefix); recorded the official tutorial URL | 小七 |
 | 2026-08-01 | v2.2 | Re-verified audio: passing reference_audio makes the volume collapse (RMS -45~-65 dB, near-silent), while without it the model's native sound effects are normal (RMS -25~-27 dB) — the audio approach was corrected to "do not pass an audio reference; let the model generate natively" | 小七 |
 | 2026-08-01 | v2.3 | Final audio version: only passing the request-body parameter explicitly with `--extra-body '{"generate_audio": true}'` takes effect (the --generate-audio flag does not map correctly); the volume of the 3 approaches was measured side by side | 小七 |
+| 2026-12-27 | v2.4 | Removed the "Method table by media type" section duplicated by the capability map and the method navigation; added a note to the capability map that this directory holds method manuals only and script-backed skills live under [`.agents/skills/`](../.agents/skills/README.md) (e.g. Nano Banana 3, Seedream, FastH3) | 小七 |

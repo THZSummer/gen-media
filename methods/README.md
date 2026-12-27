@@ -70,7 +70,7 @@ arkcli +gen --model "$MODEL" --profile platform_cn-beijing_accountwide \
 
 ## 二、能力地图
 
-Ark 生成能力按**输出媒体类型**分三类：**图片、视频、语音**；外加横切控制参数。
+Ark 生成能力按**输出媒体类型**分三类：**图片、视频、语音**；外加横切控制参数。（本目录只放方法手册；带脚本的技能在 [`.agents/skills/`](../.agents/skills/README.md)，如 Nano Banana 3、Seedream、FastH3。）
 
 ### 图片类（输出：静态图片）
 
@@ -126,33 +126,6 @@ methods/
 └── 🎙️ 语音类
     └── text-to-speech/      语音合成：后期配音/旁白（seed-tts-2.0）
 ```
-
-### 按媒体类型的方法表
-
-#### 🖼️ 图片类
-
-| 方法 | 一句话定位 | 何时用 |
-|------|-----------|--------|
-| [text-to-image](text-to-image/README.md) | 纯 prompt 生成静态图 | 分镜图、I2V 首帧、封面海报、概念验证 |
-
-#### 🎬 视频类
-
-| 方法 | 一句话定位 | 何时用 |
-|------|-----------|--------|
-| [text-to-video](text-to-video/README.md) | 纯 prompt 从零生成 | 有明确文字描述、无现成素材 |
-| [image-to-video](image-to-video/README.md) | 用图片当首/尾帧驱动 | 已有静图、海报、关键帧 |
-| [reference-video](reference-video/README.md) | 借参考视频的运动轨迹 | 想复刻某段运镜/动作、换主体 |
-| [audio-driven](audio-driven/README.md) | 让画面跟着音频节奏走 | 卡点视频、MV、广告蒙太奇 |
-| [cinematography](cinematography/README.md) | 镜头控制与分镜设计 | 需要专业运镜语言、多镜头 |
-| [quality-and-cost](quality-and-cost/README.md) | 在质量/速度/成本间权衡 | 批量生成、预算受限、出样稿 |
-| [long-video-chain](long-video-chain/README.md) | 把多条短视频续接成长片 | 单条不够长、需要连续叙事 |
-| [content-safety](content-safety/README.md) | 应对审核拦截与合规 | 命中敏感内容、需要稳定产出 |
-
-#### 🎙️ 语音类
-
-| 方法 | 一句话定位 | 何时用 |
-|------|-----------|--------|
-| [text-to-speech](text-to-speech/README.md) | 文本转语音（后期配音） | 旁白、口播、多语言配音 |
 
 ### 组合用法示例
 
@@ -286,3 +259,4 @@ Seedance 是豆包视频生成系列，常见形态（具体以 `resources list`
 | 2026-08-01 | v2.0 | 补 seedance-2.0 多模态参考输入完整用法：reference_image/reference_audio 角色前缀规则、@引用格式、实测踩坑（--generate-audio 无效、首帧不能混参考媒体、音频需 reference_audio 前缀）；记录官方教程地址 | 小七 |
 | 2026-08-01 | v2.2 | 音频再验证：传 reference_audio 音量暴跌（RMS -45~-65dB 近无声），不传则模型原生音效正常（RMS -25~-27dB）——修正音频方案为"不传音频参考，模型原生生成" | 小七 |
 | 2026-08-01 | v2.3 | 音频最终定版：`--extra-body '{"generate_audio": true}'` 显式传请求体参数才生效（--generate-audio flag 未正确映射）；对照实测 3 种方式音量 | 小七 |
+| 2026-12-27 | v2.4 | 删除与「能力地图」「方法导航」重复的「按媒体类型的方法表」；能力地图补一句说明：本目录只放方法手册，带脚本的技能见 [`.agents/skills/`](../.agents/skills/README.md)（如 Nano Banana 3、Seedream、FastH3） | 小七 |
