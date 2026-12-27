@@ -18,6 +18,10 @@
 > 因此**尚未满足准入标准**，也**没有进 `check.sh`**。它自己的 SKILL.md 顶部写明了
 > "首次真机使用前必做的 5 步"与待补的验证记录。
 >
+> ⚠️ **2026-12-27 的例外（外部官方 CLI）**：`douyin-open-cli` 由抖音官方 `install.sh` 安装，是
+> **纯文档 + 外部可执行 CLI**，仓库内没有脚本和自检入口，**没有进 `check.sh`**；按用户明确要求收录。
+> CLI 本体（`work/douyin-open-cli/`）与登录态不入库。
+>
 > 🗂️ **本目录由 image-gen/skills 与 video-gen/skills 合并而来**（2026-10-05 扁平化）：图像与视频技能不再分库，按能力放在一起。
 
 ---
@@ -41,6 +45,7 @@
 | 有一张静图，要它动起来（首帧/可选尾帧） | [image-to-video-fastvideo3](image-to-video-fastvideo3/SKILL.md) —— FastH3 fl2va（本地 ComfyUI） |
 | 要一段**音乐 / BGM**（纯音乐、可脚本化、无 API 计费） | [comfyui-music-minimax3](comfyui-music-minimax3/SKILL.md) —— MiniMax Music 3（开放权重），caption + lyrics → mp3；**很慢：≈16.7 s 墙钟 / 1 s 音频** |
 | 要**先看清楚服务器有什么**（权重 / 节点 / 模板 / 历史 / 队列），或某个工作流**在本机能不能跑** | [comfyui-server](comfyui-server/SKILL.md) —— 一步生成都不做：只读探查 + `audit` 缺件点名 + 队列/显存运维（写操作要 `--yes`） |
+| 要管理**抖音开放平台**账号：扫码授权、查自己的作品 / 文本、查收藏 | [douyin-open-cli](douyin-open-cli/SKILL.md) —— 官方外部 CLI；⚠️ 纯文档、无仓库自检，CLI 与凭据不入库 |
 | 要云端托管、1080p / 长时长 / 多种输入 | [../methods/](../../methods/README.md)（方舟 Seedance，**不作为技能收录**，只有方法手册） |
 
 **本地 ComfyUI 与云端 Ark 的取舍**：
@@ -88,6 +93,9 @@
 ├── 🔎 服务器探查与运维（不做生成 —— 只回答"现在有什么、能不能跑、谁在占"）
 │   └── comfyui-server/                 权重/节点/模板目录、audit 缺件点名、历史产物、队列与显存（写操作要 --yes）
 │
+├── 📱 抖音开放平台（外部官方 CLI，不做生成）
+│   └── douyin-open-cli/                 扫码授权、作品列表/文本、收藏查询（CLI 本体与登录态不入库）
+│
 └── 🧰 确定性工具（不调模型）
     └── image-tools/                     ffmpeg + numpy：拼版速览图、像素比对 + PSNR/SSIM、剥元数据、缩放裁切
 ```
@@ -109,6 +117,7 @@
 | [comfyui-music-minimax3](comfyui-music-minimax3/SKILL.md) | 远程 ComfyUI 跑 **MiniMax Music 3** 文生音乐 | caption（+ lyrics）→ mp3（纯音乐/BGM 或整首歌） | `test_skill.py`（离线 43 项）/ `comfyui_music.py --check` |
 | [comfyui-server](comfyui-server/SKILL.md) | 查**服务器本身**：权重 / 节点 / 模板 / 历史 / 队列 + `audit` 判能不能跑 | 动词（status / models / nodes / templates / audit / history / queue …）→ JSON | `test_skill.py`（离线 64 项）/ `comfyui_server.py --check` |
 | [image-tools](image-tools/SKILL.md) | **不用 AI** 的确定性图片处理 | 多张图 → 速览图 / 比对报告 / 处理后的图 | `scripts/test_skill.py`（离线） |
+| [douyin-open-cli](douyin-open-cli/SKILL.md) ⚠️ | **抖音开放平台**官方 CLI：扫码授权、作品列表 / 文本、收藏查询 | 命令 → JSON（登录态、作品、收藏） | 无仓库自检；仅官方 `auth status`（真机）—— ⚠️ **纯文档外部 CLI，未进 `check.sh`** |
 
 > ⚠️ 两个视频技能**共用同一套 35 GB 权重，不能同时跑**；权重压 8 GB 显存会流式换页，慢是必然的。
 
@@ -149,6 +158,7 @@ http://192.168.3.5:18000            # ComfyUI 0.39.0，RTX 4060 Ti 8GB
 | comfyui-music-minimax3 | `minimax_music3_dit_fp16` / `minimax_music3_text_encoder_pruned_int8_convrot` / `minimax_music3_dav` + **7 个节点类** | `python3 scripts/test_skill.py`（离线）+ `python3 scripts/comfyui_music.py --check` | ✅ 离线 **43/43**；`--check` `ok: true` |
 | comfyui-server | **不需要任何权重**（只查不跑）；读的是 `/system_stats`、`/api/models`、`/api/object_info`、`/templates/index.json`、`/queue` | `python3 scripts/test_skill.py`（离线）+ `python3 scripts/comfyui_server.py --check` | ✅ 离线 **64/64**；真机 `ok: true`（0.39.0 / 114 个权重文件 / 980 个节点类 / 598 个模板）；`audit` 对 6 个在用模板判 `ok: true`、对 3 个缺权重模板准确点名 |
 | image-tools | `ffmpeg` / `ffprobe`、Python 3 + numpy（**不需要 Pillow**） | `python3 scripts/test_skill.py` | ✅ `RESULT: PASS` |
+| douyin-open-cli | 抖音开放平台应用 + 用户扫码授权；**CLI 本体在 `work/` 或全局，不入库**（本机 1.0.12） | `douyin-open-cli auth status`（真机，只读） | ✅ 2026-12-27 扫码登录通过，三个 scope 齐全 |
 
 > 改完环境（换机器 / 换模型 / 升级 ComfyUI）先跑上面这一列，再谈出图出片。
 > 视频节点的**节点类**比图像节点新：ComfyUI 版本偏旧时是节点缺失而不是模型缺失。
@@ -208,3 +218,4 @@ http://192.168.3.5:18000            # ComfyUI 0.39.0，RTX 4060 Ti 8GB
 | 2026-10-12 | v2.6 | **`comfyui-multi-angle` 补上慢档实测**：`--no-fast`（40 步 + cfg 4）单张 **576.5 s（9 分 37 秒）**，是快档的 **16×**（服务端 `execution_cached: 16/25` 排除冷加载；同角度同 seed 与快档平均绝对差 29.15，确认换了算法）。ETA 常量由粗估 150 s/张改为实测 576 s/张，`--list` 写明"慢档 8 张 ≈ 76 分钟"；离线自检 65 → **67 项** | 小七 |
 | 2026-10-12 | v2.7 | **按功能拆分两个技能**（参考 seedream 的 t2i / image-edit 拆法）：[`nano-banana-3-text-to-image`](nano-banana-3-text-to-image/SKILL.md)（`nb3_gen.py`，离线 17 项）与 [`nano-banana-3-image-edit`](nano-banana-3-image-edit/SKILL.md)（`nb3_edit.py`，离线 14 项，复用兄弟技能的 `nb3_core.py`）；原 `methods/nano-banana-3-t2i` / `methods/nano-banana-3-image-edit` 两份纯文档已删除。真机 t2i ≈20–27 s / edit ≈30–34 s；索引按「功能（文生图 / 图像编辑）」选路，模型名只作限定 | 小七 |
 | 2026-10-12 | v2.5 | **新增 [`comfyui-multi-angle`](comfyui-multi-angle/SKILL.md)**（技能库第 11 个）：一张图一次出 **8 个不同角度**（Qwen-Image-Edit 2511 + Multiple-Angles LoRA，本机免费可重复跑）。以官方模板 "1 Click Multiple Character Angles" 的导出图为资产（498 KB / 三级图层 / 展开 193 节点），脚本提供 `--list / --check / --plan / 生成` + `--only`（按节点 id 旁路 + 可达性剪枝）/ `--angle` / 前后缀 / `--output-prefix` / `--fast, --no-fast` / `--seed`。**两个实测坑都修在技能里**：① 两级嵌套共享转换器处理不了（参考图会丢 + 8 条输出连线悬空）→ 新增 `flatten_parent()` 摊平父图，并把"指向图外节点的连线"升级成硬校验；② 官方模板两处输出前缀写错/重名（45°右→wide_shot、90°右→aerial_view）→ 资产已修正。真机：`--check` ok、`--plan` 0 悬空、**8 角度出片 285.8 s**（1024×1024×8，单张 35.7 s），人眼与数值双核对；离线自检 **65/65**。选路表/技能地图/技能表/自检表/组合用法各加一条，新增 3 条术语 | 小七 |
+| 2026-12-27 | v2.8 | **收录外部官方 CLI 技能 [`douyin-open-cli`](douyin-open-cli/SKILL.md)**：抖音开放平台 CLI（`auth login/status/logout`、`video list/text/parse`、`user favorites`、`self update`），由官方 `install.sh` 安装（CLI 1.0.12）；**纯文档、无仓库脚本 / 自检，未进 `check.sh`**，作为外部 CLI 例外留档；本机 2026-12-27 扫码登录成功、三个 scope 齐全。选路表、技能地图、技能表、自检表各加一行 | 小七 |
